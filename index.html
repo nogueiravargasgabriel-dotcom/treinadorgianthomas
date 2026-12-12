@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ficha de anamnese para conhecer sua rotina, seus hábitos e suas preferências de treino com Gian Thomas.">
+  <meta name="theme-color" content="#eef1ed">
+  <title>Ficha de anamnese — Gian Thomas</title>
+  <style>
+    @font-face{font-family:Manrope;src:url('fonts/manrope-latin-wght-normal.woff2') format('woff2');font-style:normal;font-weight:200 800;font-display:swap}
+    @font-face{font-family:BebasNeue;src:url('fonts/bebas-neue-latin-400-normal.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+    :root{--bg:#eef1ed;--paper:#fff;--ink:#182226;--muted:#5e6b6e;--line:#d7dfdc;--blue:#154bba;--lime:#d4ed77;--soft:#f5f7f4;--focus:#174fbf;--display:'BebasNeue',Impact,sans-serif;--body:'Manrope',Arial,sans-serif;--s0:clamp(.92rem,.88rem + .2vw,1.02rem);--s1:clamp(1.1rem,1rem + .45vw,1.4rem);--s2:clamp(2.75rem,6vw,5.7rem);--space:clamp(1rem,2vw,1.6rem);--radius:8px;--ease:cubic-bezier(.2,.7,.2,1)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:var(--s0);line-height:1.6}
+    a{color:inherit}
+    .topline{height:6px;background:linear-gradient(90deg,var(--blue) 0 68%,var(--lime) 68% 100%)}
+    .shell{max-width:1440px;margin:auto;padding:0 clamp(1rem,4vw,4rem)}
+    header{display:flex;justify-content:space-between;align-items:center;padding:26px 0 23px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.12em;font-size:.84rem}
+    .brand-mark{width:35px;height:35px;border:2px solid var(--blue);display:grid;place-items:center;position:relative;color:var(--blue);font-family:var(--display);font-size:1.3rem;line-height:1}
+    .brand-mark:after{content:"";position:absolute;width:12px;height:4px;background:var(--lime);right:-5px;bottom:3px;transform:rotate(-42deg)}
+    .head-note{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+    main{display:grid;grid-template-columns:minmax(235px,.72fr) minmax(0,1.45fr);gap:clamp(2rem,6vw,7rem);padding:clamp(2rem,5vw,4.8rem) 0 5rem;align-items:start}
+    .intro{position:sticky;top:24px;padding-top:.4rem}
+    .eyebrow,.section-kicker{display:flex;align-items:center;gap:11px;font-size:.72rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--blue)}
+    .eyebrow:before{content:"";height:2px;width:29px;background:var(--lime);box-shadow:8px 0 0 var(--blue)}
+    h1{font-family:var(--display);font-size:var(--s2);font-weight:400;line-height:.89;letter-spacing:.01em;margin:22px 0 20px;max-width:430px}
+    h1 span{color:var(--blue);display:block}
+    .intro-copy{color:#4e5b5f;max-width:355px;line-height:1.8;margin:0}
+    .aside-note{margin-top:37px;padding:19px 17px 18px 19px;border-left:3px solid var(--blue);background:rgba(255,255,255,.55);font-size:.82rem;line-height:1.65;max-width:355px}
+    .aside-note strong{display:block;font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;color:var(--ink)}
+    .index-list{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:12px;color:var(--muted);font-size:.78rem;font-weight:700}
+    .index-list li{display:flex;align-items:center;gap:12px}
+    .index-list b{font-family:var(--display);font-size:1.15rem;color:var(--blue);font-weight:400}
+    .form-wrap{min-width:0}
+    .form-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:0 0 17px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+    .form-top h2{font-size:1rem;margin:0;font-weight:800;letter-spacing:.01em}
+    .form-top p{margin:0;color:var(--muted);font-size:.77rem;text-align:right}
+    .section{background:var(--paper);border:1px solid #e1e7e3;border-radius:var(--radius);margin:0 0 14px;padding:clamp(19px,3vw,31px);box-shadow:0 8px 28px rgba(20,41,43,.035)}
+    .section-head{display:grid;grid-template-columns:47px 1fr;gap:14px;align-items:start;margin-bottom:23px}
+    .number{font-family:var(--display);font-size:2.45rem;line-height:.9;color:var(--blue);border-right:1px solid var(--line);padding-right:12px}
+    .section-kicker{font-size:.65rem;letter-spacing:.16em;margin:0 0 4px}
+    .section h3{font-size:1.12rem;line-height:1.3;margin:0;letter-spacing:-.025em}
+    .section-desc{color:var(--muted);font-size:.79rem;margin:5px 0 0}
+    .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 17px}
+    .field{min-width:0}
+    .field.full{grid-column:1/-1}
+    label,.label{display:block;font-size:.78rem;font-weight:800;margin:0 0 7px;color:#29383c}
+    .optional{color:#758084;font-weight:500}
+    input,textarea,select{width:100%;font:inherit;font-size:.88rem;color:var(--ink);background:#fbfcfa;border:1px solid #cdd7d4;border-radius:5px;padding:12px 13px;min-height:48px;transition:border-color .18s var(--ease),box-shadow .18s var(--ease),background .18s var(--ease)}
+    textarea{min-height:95px;resize:vertical;line-height:1.55}
+    input::placeholder,textarea::placeholder{color:#899497;opacity:1}
+    input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,75,186,.18);border-color:var(--focus);background:#fff;box-shadow:0 0 0 1px var(--focus)}
+    .hint{font-size:.72rem;color:var(--muted);margin:6px 0 0;line-height:1.5}
+    .choice-row{display:flex;gap:8px;flex-wrap:wrap}
+    .choice{position:relative}
+    .choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;min-height:0;cursor:pointer}
+    .choice span{display:block;border:1px solid #cdd7d4;border-radius:5px;background:#fbfcfa;padding:10px 13px;font-size:.77rem;font-weight:700;color:#344346;cursor:pointer;transition:.18s var(--ease)}
+    .choice input:checked+span{background:#eaf0fd;border-color:var(--blue);color:#123d92;box-shadow:inset 0 0 0 1px var(--blue)}
+    .choice input:focus-visible+span{outline:3px solid rgba(21,75,186,.2);outline-offset:2px}
+    .consent{display:flex;align-items:flex-start;gap:11px;padding:15px 16px;background:#f5f7f4;border:1px solid var(--line);border-radius:6px;color:#435154;font-size:.78rem;line-height:1.55;margin:17px 0}
+    .consent input{flex:0 0 18px;width:18px;height:18px;min-height:18px;margin:2px 0 0;accent-color:var(--blue)}
+    .submit-row{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px}
+    button{appearance:none;border:0;border-radius:5px;background:var(--blue);color:white;padding:15px 21px;font:800 .83rem var(--body);letter-spacing:.01em;cursor:pointer;display:flex;align-items:center;gap:15px;transition:transform .18s var(--ease),background .18s var(--ease);min-height:52px}
+    button:after{content:"↗";font-size:1.1rem;color:var(--lime)}
+    button:hover{background:#103b94;transform:translateY(-1px)}
+    button:focus-visible{outline:3px solid rgba(21,75,186,.3);outline-offset:3px}
+    .submit-help{font-size:.72rem;color:var(--muted);max-width:265px;line-height:1.5;margin:0}
+    .status{min-height:24px;margin:12px 0 0;font-size:.78rem;color:#1d5d36;font-weight:700}
+    .status.erro{color:#a3261b}
+    button[disabled]{opacity:.65;cursor:wait;transform:none}
+    footer{border-top:1px solid var(--line);padding:20px 0 27px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:.7rem}
+    footer strong{color:var(--ink);letter-spacing:.08em}
+    @media(max-width:850px){main{grid-template-columns:minmax(0,1fr);gap:2.25rem;padding-top:2.8rem}.intro{position:static}.intro-copy{max-width:590px}.aside-note{max-width:590px;margin-top:23px}.index-list{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px;gap:10px 18px}.form-wrap{max-width:760px;width:100%;margin:auto}}
+    @media(max-width:560px){.shell{padding:0 17px}header{padding:19px 0}.head-note{font-size:.61rem;letter-spacing:.1em}.brand{font-size:.75rem}.brand-mark{width:31px;height:31px}main{padding:2.2rem 0 3rem;gap:2rem}.eyebrow{font-size:.65rem}h1{font-size:clamp(3.3rem,17vw,4.7rem);margin:17px 0 15px}.intro-copy{font-size:.9rem}.aside-note{font-size:.77rem;padding:15px;margin-top:18px}.index-list{font-size:.7rem;gap:8px 10px;margin-top:17px}.index-list b{font-size:1rem}.form-top{align-items:flex-start;flex-direction:column;gap:3px}.form-top p{text-align:left}.section{padding:19px 15px;margin-bottom:11px}.section-head{grid-template-columns:39px 1fr;gap:11px;margin-bottom:18px}.number{font-size:2rem;padding-right:9px}.section h3{font-size:1.03rem}.section-desc{font-size:.73rem}.fields{grid-template-columns:1fr;gap:15px}.field.full{grid-column:auto}.choice-row{gap:7px}.choice span{padding:9px 10px;font-size:.72rem}.submit-row{align-items:stretch;flex-direction:column-reverse;gap:12px}.submit-help{max-width:none}button{width:100%;justify-content:space-between}footer{flex-direction:column;gap:5px;padding-bottom:21px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <div class="topline" aria-hidden="true"></div>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#inicio" aria-label="Gian Thomas — início">
+        <span class="brand-mark" aria-hidden="true">G</span><span>GIAN THOMAS</span>
+      </a>
+      <span class="head-note">Ficha de anamnese <span aria-hidden="true">·</span> Treinamento</span>
+    </header>
+    <main id="inicio">
+      <aside class="intro" aria-label="Apresentação da ficha">
+        <div class="eyebrow">01 / Conhecimento</div>
+        <h1>ANTES DO<br>TREINO, <span>VOCÊ.</span></h1>
+        <p class="intro-copy">Vamos entender sua rotina, seus hábitos e o que funciona melhor para você. Suas respostas ajudam Gian Thomas a preparar um acompanhamento mais personalizado.</p>
+        <div class="aside-note"><strong>Responda no seu ritmo</strong>Não existe resposta certa. Compartilhe apenas o que se sentir confortável em informar; detalhes relevantes ajudam a orientar o treino com mais segurança.</div>
+        <ul class="index-list" aria-label="Seções da ficha">
+          <li><b>01</b> Sobre você</li><li><b>02</b> Sua rotina</li><li><b>03</b> Alimentação</li><li><b>04</b> Treino e saúde</li>
+        </ul>
+      </aside>
+      <div class="form-wrap">
+        <div class="form-top"><h2>Ficha inicial</h2><p>Campos com * são obrigatórios</p></div>
+        <form id="anamnese" novalidate>
+          <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="site_url">Não preencha este campo</label><input id="site_url" name="_site" tabindex="-1" autocomplete="off"></div>
+          <section class="section" aria-labelledby="sec1">
+            <div class="section-head"><div class="number">01</div><div><p class="section-kicker">Identificação</p><h3 id="sec1">Sobre você</h3><p class="section-desc">Um ponto de partida para conhecermos você.</p></div></div>
+            <div class="fields">
+              <div class="field full"><label for="nome">Nome completo <span aria-hidden="true">*</span></label><input id="nome" name="Nome" autocomplete="name" placeholder="Como podemos chamar você?" required></div>
+              <div class="field"><label for="email">Seu e-mail <span class="optional">(opcional)</span></label><input id="email" name="E-mail para contato" type="email" autocomplete="email" placeholder="voce@exemplo.com"></div>
+              <div class="field"><label for="whatsapp">WhatsApp <span class="optional">(opcional)</span></label><input id="whatsapp" name="WhatsApp para contato" type="tel" autocomplete="tel" placeholder="(00) 00000-0000"></div>
+              <div class="field"><label for="idade">Idade atual <span aria-hidden="true">*</span></label><input id="idade" name="Idade atual" type="number" min="12" max="110" inputmode="numeric" placeholder="Sua idade" required></div>
+              <div class="field"><label for="objetivo">Principal objetivo <span class="optional">(opcional)</span></label><select id="objetivo" name="Principal objetivo"><option value="">Selecione uma opção</option><option>Ganhar força</option><option>Ganhar massa muscular</option><option>Melhorar o condicionamento</option><option>Emagrecer</option><option>Saúde e bem-estar</option><option>Mobilidade</option><option>Outro / ainda não defini</option></select></div>
+            </div>
+          </section>
+          <section class="section" aria-labelledby="sec2">
+            <div class="section-head"><div class="number">02</div><div><p class="section-kicker">Dia a dia</p><h3 id="sec2">Sua rotina</h3><p class="section-desc">Pequenos detalhes ajudam a encaixar o treino na sua vida.</p></div></div>
+            <div class="fields">
+              <div class="field"><label for="peso">Peso atual <span class="optional">(kg · opcional)</span></label><input id="peso" name="Peso atual (kg)" type="number" min="20" max="400" step="0.1" inputmode="decimal" placeholder="Ex.: 72,5"></div>
+              <div class="field"><label for="altura">Altura <span class="optional">(cm · se souber)</span></label><input id="altura" name="Altura (cm)" type="number" min="100" max="250" inputmode="numeric" placeholder="Ex.: 170"></div>
+              <div class="field full"><span class="label" id="postura-label">Você passa mais tempo em pé ou sentado?</span><div class="choice-row" role="radiogroup" aria-labelledby="postura-label"><label class="choice"><input type="radio" name="Maior parte do dia" value="Em pé"><span>Em pé</span></label><label class="choice"><input type="radio" name="Maior parte do dia" value="Sentado"><span>Sentado</span></label><label class="choice"><input type="radio" name="Maior parte do dia" value="Varia bastante"><span>Varia bastante</span></label></div></div>
+              <div class="field"><label for="acorda">A que horas costuma acordar?</label><input id="acorda" name="Horário habitual de acordar" type="time"></div>
+              <div class="field"><label for="dorme">A que horas costuma dormir?</label><input id="dorme" name="Horário habitual de dormir" type="time"></div>
+              <div class="field"><label for="trabalho">Qual é o seu horário de trabalho?</label><input id="trabalho" name="Horário de trabalho" placeholder="Ex.: das 9h às 18h"></div>
+              <div class="field"><label for="horatreino">Em que horário costuma treinar?</label><input id="horatreino" name="Horário habitual de treino" placeholder="Ex.: no início da manhã"></div>
+            </div>
+          </section>
+          <section class="section" aria-labelledby="sec3">
+            <div class="section-head"><div class="number">03</div><div><p class="section-kicker">Hábitos</p><h3 id="sec3">Alimentação</h3><p class="section-desc">Queremos conhecer seus hábitos, sem julgamentos.</p></div></div>
+            <div class="fields">
+              <div class="field full"><label for="alimento">Existe algum alimento que você tenha muita dificuldade para comer?</label><textarea id="alimento" name="Alimentos que tem dificuldade para comer" placeholder="Se não houver, pode deixar em branco."></textarea></div>
+              <div class="field"><label for="refeicoes">Quantas refeições costuma fazer por dia?</label><input id="refeicoes" name="Refeições por dia" type="number" min="0" max="20" inputmode="numeric" placeholder="Ex.: 4"></div>
+              <div class="field"><label for="horarioscomida">Em quais horários costuma comer?</label><input id="horarioscomida" name="Horários habituais das refeições" placeholder="Ex.: 8h, 12h30, 19h"></div>
+              <div class="field full"><span class="label" id="cafe-label">Pela manhã, você costuma tomar café da manhã ou vai direto para o almoço?</span><div class="choice-row" role="radiogroup" aria-labelledby="cafe-label"><label class="choice"><input type="radio" name="Hábito alimentar pela manhã" value="Tomo café da manhã"><span>Tomo café da manhã</span></label><label class="choice"><input type="radio" name="Hábito alimentar pela manhã" value="Vou direto para o almoço"><span>Vou direto para o almoço</span></label><label class="choice"><input type="radio" name="Hábito alimentar pela manhã" value="Varia"><span>Varia</span></label></div></div>
+            </div>
+          </section>
+          <section class="section" aria-labelledby="sec4">
+            <div class="section-head"><div class="number">04</div><div><p class="section-kicker">Movimento e bem-estar</p><h3 id="sec4">Treino e informações importantes</h3><p class="section-desc">Suas preferências e limitações também fazem parte do planejamento.</p></div></div>
+            <div class="fields">
+              <div class="field full"><label for="dificuldade">Há algum exercício que você tenha dificuldade para realizar?</label><textarea id="dificuldade" name="Exercícios que tem dificuldade para realizar" placeholder="Conte qual exercício e, se quiser, o que torna difícil."></textarea></div>
+              <div class="field full"><label for="naogosta">Há algum exercício de que você não goste?</label><textarea id="naogosta" name="Exercícios de que não gosta" placeholder="Pode deixar em branco se não houver."></textarea></div>
+              <div class="field full"><label for="gosta">Qual exercício você realiza com facilidade e gosta bastante?</label><textarea id="gosta" name="Exercícios que gosta e realiza com facilidade" placeholder="Conte seus preferidos."></textarea></div>
+              <div class="field full"><label for="saude">Existe alguma lesão, dor, condição de saúde ou limitação que seja importante considerar no treino? <span class="optional">(opcional)</span></label><textarea id="saude" name="Lesões, dores, condições ou limitações relevantes" placeholder="Compartilhe apenas o que considerar relevante para a prática segura de exercícios."></textarea><p class="hint">Se você estiver em acompanhamento de saúde ou tiver dúvidas sobre a prática de exercícios, converse com um profissional de saúde.</p></div>
+              <div class="field full"><label for="observacoes">Há mais alguma informação que você considera importante?</label><textarea id="observacoes" name="Outras informações importantes" placeholder="Use este espaço para qualquer detalhe que ajude Gian a conhecer melhor suas necessidades."></textarea></div>
+            </div>
+          </section>
+          <label class="consent"><input id="consentimento" type="checkbox" required><span>Confirmo que desejo compartilhar as informações que preenchi com Gian Thomas. Elas serão enviadas para o e-mail dele e usadas apenas para planejar meu acompanhamento.</span></label>
+          <div class="submit-row"><p class="submit-help">Ao enviar, suas respostas chegam diretamente ao e-mail de Gian Thomas. Você não precisa abrir seu aplicativo de e-mail.</p><button type="submit" id="enviar">Enviar ficha</button></div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </main>
+    <footer><span><strong>GIAN THOMAS</strong> · Ficha de anamnese</span><span>Treino pensado para a sua rotina.</span></footer>
+  </div>
+  <script>
+    // ⚠️ TROQUE pelo endereço da sua função no Supabase (veja o passo 4 das instruções)
+    const FUNCTION_URL = 'https://SEU-PROJETO.supabase.co/functions/v1/enviar-anamnese';
+
+    const form = document.getElementById('anamnese');
+    const status = document.getElementById('status');
+    const button = document.getElementById('enviar');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.classList.remove('erro');
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const honeypot = String(data.get('_site') || '');
+      data.delete('_site');
+      const respostas = [...data.entries()].map(([pergunta, valor]) => ({ pergunta, resposta: String(valor).trim() }));
+
+      button.disabled = true;
+      button.textContent = 'Enviando…';
+      status.textContent = '';
+      try {
+        const res = await fetch(FUNCTION_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nome: document.getElementById('nome').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            respostas,
+            _site: honeypot
+          })
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.error || 'Falha no envio');
+        form.reset();
+        status.textContent = 'Ficha enviada! Gian Thomas recebeu suas respostas por e-mail. Obrigado.';
+        window.scrollTo({ top: form.offsetTop - 40, behavior: 'smooth' });
+      } catch (err) {
+        status.classList.add('erro');
+        status.textContent = 'Não foi possível enviar agora. Verifique sua conexão e tente de novo em instantes.';
+        console.error(err);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Enviar ficha';
+      }
+    });
+  </script>
+</body>
+</html>
