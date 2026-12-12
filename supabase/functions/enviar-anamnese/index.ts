@@ -1,10 +1,11 @@
-// Supabase Edge Function: enviar-anamnese
-// Recebe a ficha do site, salva no banco e envia por e-mail (via Resend)
+// Supabase Edge Function: smart-worker
+// Recebe a ficha do site, salva no banco e envia por e-mail (Gmail SMTP)
 // para giancarlothomasfilho@gmail.com.
+// Segredos necessários: GMAIL_USER e GMAIL_APP_PASSWORD
 import { createClient } from "npm:@supabase/supabase-js@2";
+import nodemailer from "npm:nodemailer@6.9.16";
 
 const DESTINO = "giancarlothomasfilho@gmail.com";
-const REMETENTE = "Ficha de Anamnese <onboarding@resend.dev>";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -38,7 +39,7 @@ Deno.serve(async (req) => {
     resposta: String(r?.resposta ?? "").slice(0, 5000) || "Não informado",
   }));
 
-  // 1) Salva no banco
+  // 1) Salva no banco (backup)
   const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
   const { data: registro, error: dbError } = await supabase
     .from("anamneses")
@@ -47,7 +48,7 @@ Deno.serve(async (req) => {
     .single();
   if (dbError) console.error("Erro ao salvar:", dbError);
 
-  // 2) Monta e envia o e-mail
+  // 2) Monta o e-mail
   const html = `
     <div style="font-family:Arial,sans-serif;max-width:640px;color:#182226">
       <h2 style="color:#154bba;margin:0 0 4px">Nova ficha de anamnese</h2>
@@ -62,24 +63,31 @@ Deno.serve(async (req) => {
     </div>`;
   const texto = [`Nova ficha de anamnese — ${nome}`, "", ...linhas.map((l) => `${l.pergunta}: ${l.resposta}`)].join("\n");
 
-  const resp = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${Deno.env.get("RESEND_API_KEY")}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: REMETENTE,
-      to: [DESTINO],
+  // 3) Envia pelo Gmail (porta 465 — o Supabase bloqueia a 587)
+  const user = Deno.env.get("GMAIL_USER");
+  const pass = (Deno.env.get("GMAIL_APP_PASSWORD") ?? "").replace(/\s+/g, "");
+  if (!user || !pass) {
+    console.error("Faltam os segredos GMAIL_USER e/ou GMAIL_APP_PASSWORD");
+    return json({ error: "Envio não configurado" }, 500);
+  }
+
+  try {
+    const transporter = nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true,
+      auth: { user, pass },
+    });
+    await transporter.sendMail({
+      from: `"Ficha de Anamnese" <${user}>`,
+      to: DESTINO,
       subject: `Ficha de anamnese — ${nome}`,
       html,
       text: texto,
-      ...(email ? { reply_to: email } : {}),
-    }),
-  });
-
-  if (!resp.ok) {
-    console.error("Erro no Resend:", resp.status, await resp.text());
+      ...(email ? { replyTo: email } : {}),
+    });
+  } catch (err) {
+    console.error("Erro no Gmail:", err);
     return json({ error: "Não foi possível enviar o e-mail" }, 502);
   }
 
