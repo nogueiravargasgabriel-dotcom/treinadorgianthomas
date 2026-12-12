@@ -1,9 +1,8 @@
 // Supabase Edge Function: smart-worker
-// Recebe a ficha do site, salva no banco e envia por e-mail (Gmail SMTP)
+// Recebe a ficha do site, salva no banco e envia por e-mail (Brevo)
 // para giancarlothomasfilho@gmail.com.
-// Segredos necessários: GMAIL_USER e GMAIL_APP_PASSWORD
+// Segredos necessários: BREVO_API_KEY e REMETENTE_EMAIL (e-mail verificado como remetente no Brevo)
 import { createClient } from "npm:@supabase/supabase-js@2";
-import nodemailer from "npm:nodemailer@6.9.16";
 
 const DESTINO = "giancarlothomasfilho@gmail.com";
 
@@ -63,31 +62,29 @@ Deno.serve(async (req) => {
     </div>`;
   const texto = [`Nova ficha de anamnese — ${nome}`, "", ...linhas.map((l) => `${l.pergunta}: ${l.resposta}`)].join("\n");
 
-  // 3) Envia pelo Gmail (porta 465 — o Supabase bloqueia a 587)
-  const user = Deno.env.get("GMAIL_USER");
-  const pass = (Deno.env.get("GMAIL_APP_PASSWORD") ?? "").replace(/\s+/g, "");
-  if (!user || !pass) {
-    console.error("Faltam os segredos GMAIL_USER e/ou GMAIL_APP_PASSWORD");
+  // 3) Envia pelo Brevo
+  const apiKey = (Deno.env.get("BREVO_API_KEY") ?? "").trim();
+  const remetente = (Deno.env.get("REMETENTE_EMAIL") ?? "").trim();
+  if (!apiKey || !remetente) {
+    console.error("Faltam os segredos BREVO_API_KEY e/ou REMETENTE_EMAIL");
     return json({ error: "Envio não configurado" }, 500);
   }
 
-  try {
-    const transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com",
-      port: 465,
-      secure: true,
-      auth: { user, pass },
-    });
-    await transporter.sendMail({
-      from: `"Ficha de Anamnese" <${user}>`,
-      to: DESTINO,
+  const resp = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "api-key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      sender: { name: "Ficha de Anamnese", email: remetente },
+      to: [{ email: DESTINO, name: "Gian Thomas" }],
       subject: `Ficha de anamnese — ${nome}`,
-      html,
-      text: texto,
-      ...(email ? { replyTo: email } : {}),
-    });
-  } catch (err) {
-    console.error("Erro no Gmail:", err);
+      htmlContent: html,
+      textContent: texto,
+      ...(email ? { replyTo: { email, name: nome } } : {}),
+    }),
+  });
+
+  if (!resp.ok) {
+    console.error("Erro no Brevo:", resp.status, await resp.text());
     return json({ error: "Não foi possível enviar o e-mail" }, 502);
   }
 
