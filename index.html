@@ -141,8 +141,8 @@
               <div class="field full"><label for="observacoes">Há mais alguma informação que você considera importante?</label><textarea id="observacoes" name="Outras informações importantes" placeholder="Use este espaço para qualquer detalhe que ajude Gian a conhecer melhor suas necessidades."></textarea></div>
             </div>
           </section>
-          <label class="consent"><input id="consentimento" type="checkbox" required><span>Confirmo que desejo compartilhar as informações que preenchi com Gian Thomas. Elas serão enviadas para o e-mail dele e usadas apenas para planejar meu acompanhamento.</span></label>
-          <div class="submit-row"><p class="submit-help">Ao enviar, suas respostas chegam diretamente ao e-mail de Gian Thomas. Você não precisa abrir seu aplicativo de e-mail.</p><button type="submit" id="enviar">Enviar ficha</button></div>
+          <label class="consent"><input id="consentimento" type="checkbox" required><span>Confirmo que desejo compartilhar as informações que preenchi com Gian Thomas. Entendo que o botão abrirá o WhatsApp com a ficha preenchida e que precisarei tocar em Enviar.</span></label>
+          <div class="submit-row"><p class="submit-help">O botão abre o WhatsApp com suas respostas prontas para Gian Thomas. É só revisar e tocar em Enviar.</p><button type="submit" id="enviar">Enviar pelo WhatsApp</button></div>
           <p class="status" id="status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -150,50 +150,29 @@
     <footer><span><strong>GIAN THOMAS</strong> · Ficha de anamnese</span><span>Treino pensado para a sua rotina.</span></footer>
   </div>
   <script>
-    // ⚠️ TROQUE pelo endereço da sua função no Supabase (veja o passo 4 das instruções)
-    const FUNCTION_URL = 'https://pbcezsceicwqphcihsgh.supabase.co/functions/v1/smart-worker';
+    // Número do Gian no formato internacional: 55 (Brasil) + 48 (DDD) + número
+    const WHATSAPP = '5548991084686';
 
     const form = document.getElementById('anamnese');
     const status = document.getElementById('status');
-    const button = document.getElementById('enviar');
 
-    form.addEventListener('submit', async (event) => {
+    form.addEventListener('submit', (event) => {
       event.preventDefault();
-      status.classList.remove('erro');
       if (!form.reportValidity()) return;
-
       const data = new FormData(form);
-      const honeypot = String(data.get('_site') || '');
       data.delete('_site');
-      const respostas = [...data.entries()].map(([pergunta, valor]) => ({ pergunta, resposta: String(valor).trim() }));
-
-      button.disabled = true;
-      button.textContent = 'Enviando…';
-      status.textContent = '';
-      try {
-        const res = await fetch(FUNCTION_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            nome: document.getElementById('nome').value.trim(),
-            email: document.getElementById('email').value.trim(),
-            respostas,
-            _site: honeypot
-          })
-        });
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(json.error || 'Falha no envio');
-        form.reset();
-        status.textContent = 'Ficha enviada! Gian Thomas recebeu suas respostas por e-mail. Obrigado.';
-        window.scrollTo({ top: form.offsetTop - 40, behavior: 'smooth' });
-      } catch (err) {
-        status.classList.add('erro');
-        status.textContent = 'Não foi possível enviar agora. Verifique sua conexão e tente de novo em instantes.';
-        console.error(err);
-      } finally {
-        button.disabled = false;
-        button.textContent = 'Enviar ficha';
-      }
+      const nome = document.getElementById('nome').value.trim();
+      const linhas = [...data.entries()]
+        .map(([pergunta, valor]) => `*${pergunta}:* ${String(valor).trim() || 'Não informado'}`);
+      const texto = [
+        `Olá, Gian! Segue minha ficha de anamnese.`,
+        '',
+        ...linhas,
+        '',
+        '_Enviado pela ficha digital de anamnese._'
+      ].join('\n');
+      status.textContent = 'O WhatsApp deve abrir com a ficha preenchida. Revise e toque em Enviar para concluir.';
+      window.location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
     });
   </script>
 </body>
